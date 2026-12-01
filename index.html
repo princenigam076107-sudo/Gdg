@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prince Unified Suite</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#020814">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icon-512.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;background:#020814;color:#f8fafc;overflow-x:hidden}
+#matrix{position:fixed;inset:0;z-index:0;pointer-events:none}
+.app{position:relative;z-index:10;max-width:1220px;margin:auto;padding:14px 16px 60px}
+.panel{background:rgba(5,15,34,.56);border:1px solid rgba(56,189,248,.24);border-radius:20px;backdrop-filter:blur(10px);padding:16px;margin-bottom:16px}
+h1{font-size:1.5rem;font-weight:800} h1 span{background:linear-gradient(90deg,#67e8f9,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub{font-size:.8rem;color:#bae6fd}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+@media(max-width:720px){.nav{grid-template-columns:1fr 1fr}}
+.btn{padding:10px 12px;border-radius:11px;border:1px solid rgba(56,189,248,.24);background:rgba(10,30,64,.42);color:#bae6fd;font-weight:700;cursor:pointer;font-family:inherit}
+.btn:hover{border-color:#22d3ee;color:#fff}.btn.active{background:rgba(34,211,238,.28);border-color:#22d3ee;color:#fff}
+.btn.primary{background:linear-gradient(135deg,#22d3ee,#38bdf8);color:#02101d;border:none}
+.hidden{display:none!important}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+@media(max-width:640px){.tabs{grid-template-columns:1fr}}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+@media(max-width:720px){.stats{grid-template-columns:1fr 1fr}}
+.stat{background:rgba(9,25,54,.46);border:1px solid rgba(56,189,248,.24);border-radius:11px;padding:9px;text-align:center}
+.stat b{font-family:'JetBrains Mono',monospace}
+.q{background:rgba(9,25,54,.46);border:1px solid rgba(56,189,248,.24);border-radius:11px;padding:16px;margin-top:14px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+@media(max-width:640px){.opts{grid-template-columns:1fr}}
+.opt{padding:10px;border-radius:8px;border:1px solid rgba(56,189,248,.24);background:rgba(10,30,64,.42);color:#fff;text-align:left;cursor:pointer}
+.opt.sel{border-color:#38bdf8;background:rgba(56,189,248,.24)}
+.opt.ok{border-color:#34d399;background:rgba(52,211,153,.22)}
+.opt.bad{border-color:#fb7185;background:rgba(251,113,133,.22)}
+.sol{margin-top:10px;background:rgba(4,18,42,.66);border:1px solid rgba(52,211,153,.38);padding:10px;border-radius:8px;font-size:.82rem;display:none}
+.sol.show{display:block}
+textarea,input,select{width:100%;background:rgba(3,10,24,.68);border:1px solid rgba(56,189,248,.24);color:#fff;padding:8px 10px;border-radius:8px;font-family:inherit}
+.calc-screen{background:rgba(3,10,24,.52);border:1px solid #22d3ee;border-radius:15px;padding:14px;text-align:right;margin-bottom:12px}
+#calcRes{font-family:'JetBrains Mono',monospace;font-size:2rem;font-weight:800;word-break:break-all}
+#calcExpr{font-family:'JetBrains Mono',monospace;color:#7dd3fc;word-break:break-all}
+.calc-layout{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:820px){.calc-layout{grid-template-columns:1fr}}
+.pad{background:rgba(5,16,36,.36);border:1px solid rgba(56,189,248,.24);border-radius:15px;padding:12px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.c{padding:10px 6px;border-radius:8px;border:1px solid rgba(56,189,248,.28);background:rgba(8,25,56,.36);color:#fff;font-family:'JetBrains Mono',monospace
